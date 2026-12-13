@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Devi Bala's Chatbot</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 450px;
+    margin: 50px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #888;
+}
+
+h1 {
+    text-align: center;
+    color: #b34d91;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+}
+
+#chatbox {
+    height: 300px;
+    overflow-y: auto;
+    background: #fff0f8;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.message {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 12px;
+}
+
+.user {
+    background: #e4d5ff;
+    text-align: right;
+}
+
+.bot {
+    background: #ffd9eb;
+    text-align: left;
+}
+
+.input-area {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    min-width: 0;
+}
+
+button {
+    background: #c45b9b;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.footer {
+    text-align: center;
+    color: #999;
+    margin-top: 20px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💗 Devi Bala's Chatbot 💗</h1>
+
+<p class="subtitle">Your friendly little chatbot!</p>
+
+<div id="chatbox">
+<div class="message bot">
+Hello! 👋 Welcome to Devi Bala's Chatbot.
+<br><br>
+How can I help you today?
+</div>
+</div>
+
+<div class="input-area">
+<input id="userInput"
+placeholder="Type your message..."
+onkeydown="if(event.key==='Enter') sendMessage()">
+
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<p class="footer">
+Created with ❤️ by Devi Bala
+</p>
+
+</div>
+
+<script>
+
+function sendMessage() {
+
+let input = document.getElementById("userInput");
+let chatbox = document.getElementById("chatbox");
+
+let message = input.value.trim();
+
+if(message === "") return;
+
+chatbox.innerHTML +=
+'<div class="message user">' + escapeHTML(message) + '</div>';
+
+let reply = getReply(message.toLowerCase());
+
+chatbox.innerHTML +=
+'<div class="message bot">' + reply + '</div>';
+
+input.value = "";
+chatbox.scrollTop = chatbox.scrollHeight;
+
+}
+
+function escapeHTML(text) {
+return text.replace(/[&<>"']/g, function(c) {
+return {
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c];
+});
+}
+
+function getReply(message) {
+
+if(message.includes("hi") || message.includes("hello")) {
+return "Hello! 😊 Nice to meet you!";
+}
+
+if(message.includes("name")) {
+return "I'm Devi Bala's personal chatbot! 💗";
+}
+
+if(message.includes("how are you")) {
+return "I'm doing great! How are you? 😊";
+}
+
+if(message.includes("devi")) {
+return "Devi Bala! That's the name behind this chatbot! 💕";
+}
+
+if(message.includes("thank")) {
+return "You're most welcome! ❤️";
+}
+
+if(message.includes("bye")) {
+return "Goodbye! Have a wonderful day! 🌸";
+}
+
+return "That's interesting! 😊 Tell me more.";
+}
+
+</script>
+
+</body>
+</html>
